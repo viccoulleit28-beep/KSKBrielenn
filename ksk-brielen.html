@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KSK Brielen — K. Brielen Sport</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --geel: #F5C800;
+    --groen: #1a4a1a;
+    --groen-mid: #255225;
+    --groen-licht: #2e6b2e;
+    --wit: #f8faf5;
+    --grijs: #e8ede5;
+    --tekst: #111a0e;
+    --tekst-zacht: #4a5e44;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--wit);
+    color: var(--tekst);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--groen);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-badge {
+    width: 40px; height: 40px;
+    background: var(--geel);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    color: var(--groen);
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  .nav-naam {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--wit);
+    letter-spacing: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--geel); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--groen);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 64px;
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(245,200,0,0.04) 40px,
+        rgba(245,200,0,0.04) 41px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(245,200,0,0.04) 40px,
+        rgba(245,200,0,0.04) 41px
+      );
+  }
+
+  .hero-accent {
+    position: absolute;
+    bottom: -120px; right: -120px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(245,200,0,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-accent2 {
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(245,200,0,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(245,200,0,0.15);
+    border: 1px solid rgba(245,200,0,0.4);
+    color: var(--geel);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+
+  .hero-titel {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 12vw, 140px);
+    color: var(--wit);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-titel span { color: var(--geel); }
+
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .hero-knoppen {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .btn-primair {
+    background: var(--geel);
+    color: var(--groen);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(245,200,0,0.3);
+  }
+
+  .btn-primair:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(245,200,0,0.4);
+  }
+
+  .btn-secundair {
+    background: transparent;
+    color: var(--wit);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.3);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-secundair:hover {
+    border-color: var(--geel);
+    color: var(--geel);
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 48px;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-getal {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--geel);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── SECTIES ALGEMEEN ── */
+  section { padding: 96px 48px; }
+
+  .sectie-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--groen-licht);
+    margin-bottom: 12px;
+  }
+
+  .sectie-titel {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    color: var(--groen);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .sectie-tekst {
+    font-size: 16px;
+    color: var(--tekst-zacht);
+    line-height: 1.7;
+    max-width: 580px;
+  }
+
+  /* ── OVER DE CLUB ── */
+  #over {
+    background: var(--wit);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .over-afbeelding {
+    position: relative;
+    height: 420px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--groen);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .over-afbeelding::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(245,200,0,0.05),
+      rgba(245,200,0,0.05) 2px,
+      transparent 2px,
+      transparent 20px
+    );
+  }
+
+  .veld-icoon {
+    position: relative;
+    z-index: 1;
+    opacity: 0.6;
+  }
+
+  .veld-icoon svg {
+    width: 200px;
+    height: auto;
+  }
+
+  .over-badge {
+    position: absolute;
+    bottom: 24px; right: 24px;
+    background: var(--geel);
+    color: var(--groen);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 8px 16px;
+    border-radius: 4px;
+    z-index: 2;
+  }
+
+  .waarden {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .waarde-item {
+    background: var(--grijs);
+    border-left: 3px solid var(--geel);
+    padding: 16px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .waarde-item strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--groen);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .waarde-item span {
+    font-size: 13px;
+    color: var(--tekst-zacht);
+  }
+
+  /* ── PLOEGEN ── */
+  #ploegen {
+    background: var(--grijs);
+    padding: 96px 48px;
+  }
+
+  .ploegen-header {
+    max-width: 1200px;
+    margin: 0 auto 48px;
+  }
+
+  .ploegen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ploeg-kaart {
+    background: var(--wit);
+    border-radius: 6px;
+    padding: 28px 24px;
+    border-top: 3px solid var(--geel);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ploeg-kaart::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 80px; height: 80px;
+    background: var(--geel);
+    opacity: 0.06;
+    border-radius: 50%;
+  }
+
+  .ploeg-kaart:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(26,74,26,0.12);
+  }
+
+  .ploeg-categorie {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--groen-licht);
+    margin-bottom: 8px;
+  }
+
+  .ploeg-naam {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--groen);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .ploeg-info {
+    font-size: 13px;
+    color: var(--tekst-zacht);
+  }
+
+  /* ── KALENDER ── */
+  #kalender {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 96px 48px;
+  }
+
+  .wedstrijden {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .wedstrijd {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    align-items: center;
+    gap: 24px;
+    background: var(--wit);
+    border: 1px solid var(--grijs);
+    border-radius: 6px;
+    padding: 20px 28px;
+    transition: border-color 0.2s;
+  }
+
+  .wedstrijd:hover { border-color: var(--geel); }
+
+  .wedstrijd-datum {
+    text-align: center;
+  }
+
+  .wed-dag {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--groen);
+    line-height: 1;
+  }
+
+  .wed-maand {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--tekst-zacht);
+  }
+
+  .wedstrijd-info strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--tekst);
+    margin-bottom: 4px;
+  }
+
+  .wedstrijd-info span {
+    font-size: 13px;
+    color: var(--tekst-zacht);
+  }
+
+  .wed-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+
+  .thuis { background: rgba(26,74,26,0.1); color: var(--groen); }
+  .uit   { background: rgba(245,200,0,0.15); color: #7a6000; }
+
+  /* ── NIEUWS ── */
+  #nieuws {
+    background: var(--groen);
+    padding: 96px 48px;
+  }
+
+  .nieuws-header {
+    max-width: 1200px;
+    margin: 0 auto 48px;
+  }
+
+  .nieuws-header .sectie-titel { color: var(--wit); }
+  .nieuws-header .sectie-label { color: var(--geel); opacity: 0.8; }
+
+  .nieuws-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .nieuws-kaart {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 28px;
+    transition: background 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+
+  .nieuws-kaart:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(245,200,0,0.4);
+  }
+
+  .nieuws-kaart.groot { grid-row: span 2; }
+
+  .nieuws-datum {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--geel);
+    opacity: 0.7;
+    margin-bottom: 12px;
+  }
+
+  .nieuws-kop {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--wit);
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .nieuws-kaart.groot .nieuws-kop { font-size: 32px; }
+
+  .nieuws-beschrijving {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  .nieuws-lees-meer {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--geel);
+    text-decoration: none;
+  }
+
+  /* ── LEDEN ── */
+  #leden {
+    background: var(--wit);
+    padding: 96px 48px;
+  }
+
+  .leden-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .inschrijf-blok {
+    background: var(--grijs);
+    border-radius: 8px;
+    padding: 40px;
+  }
+
+  .inschrijf-blok h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--groen);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .form-rij {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+
+  .form-rij label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--tekst-zacht);
+  }
+
+  .form-rij input,
+  .form-rij select {
+    padding: 12px 14px;
+    border: 1px solid #d0d8cc;
+    border-radius: 4px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    color: var(--tekst);
+    background: var(--wit);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-rij input:focus,
+  .form-rij select:focus {
+    border-color: var(--groen-licht);
+  }
+
+  .form-rij input::placeholder { color: #aab8a4; }
+
+  .btn-formulier {
+    width: 100%;
+    background: var(--groen);
+    color: var(--wit);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+
+  .btn-formulier:hover { background: var(--groen-licht); }
+
+  .lidmaatschap-info { }
+
+  .lidgeld-kaarten {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .lidgeld-kaart {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border: 1px solid var(--grijs);
+    border-radius: 4px;
+    background: var(--wit);
+  }
+
+  .lidgeld-kaart strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tekst);
+  }
+
+  .lidgeld-kaart span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--groen);
+    letter-spacing: 1px;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--groen);
+    padding: 96px 48px;
+  }
+
+  .contact-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-wrapper .sectie-titel { color: var(--wit); }
+  .contact-wrapper .sectie-label { color: var(--geel); opacity: 0.8; }
+  .contact-wrapper .sectie-tekst { color: rgba(255,255,255,0.55); }
+
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 36px;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .contact-icoon {
+    width: 40px; height: 40px;
+    background: rgba(245,200,0,0.15);
+    border: 1px solid rgba(245,200,0,0.3);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .contact-detail strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 4px;
+  }
+
+  .contact-detail span {
+    font-size: 15px;
+    color: var(--wit);
+    line-height: 1.5;
+  }
+
+  .kaart-blok {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .kaart-placeholder {
+    text-align: center;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .kaart-placeholder svg {
+    width: 48px;
+    height: 48px;
+    opacity: 0.4;
+    margin-bottom: 12px;
+  }
+
+  .kaart-placeholder p {
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .kaart-adres {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--geel);
+    color: var(--groen);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 12px 20px;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d2b0d;
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--wit);
+    letter-spacing: 3px;
+  }
+
+  .footer-logo span { color: var(--geel); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.5px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--geel); }
+
+  /* ── DIVIDER ── */
+  .geel-balk {
+    height: 4px;
+    background: var(--geel);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section { padding: 64px 24px; }
+    #over { grid-template-columns: 1fr; gap: 40px; }
+    .nieuws-grid { grid-template-columns: 1fr; }
+    .nieuws-kaart.groot { grid-row: span 1; }
+    .leden-wrapper { grid-template-columns: 1fr; gap: 48px; }
+    .contact-wrapper { grid-template-columns: 1fr; gap: 48px; }
+    footer { flex-direction: column; text-align: center; }
+    .hero-stats { gap: 28px; }
+    #kalender { padding: 64px 24px; }
+    .wedstrijd { grid-template-columns: 80px 1fr; }
+    .wed-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-badge">KSK</div>
+    <span class="nav-naam">KSK Brielen</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#over">Over ons</a></li>
+    <li><a href="#ploegen">Ploegen</a></li>
+    <li><a href="#kalender">Kalender</a></li>
+    <li><a href="#nieuws">Nieuws</a></li>
+    <li><a href="#leden">Lid worden</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-accent2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Opgericht · Brielen</div>
+    <h1 class="hero-titel">KSK<br><span>Brielen</span></h1>
+    <p class="hero-sub">K. Brielen Sport · Meiboomstraat 19 · Brielen</p>
+    <div class="hero-knoppen">
+      <a href="#leden" class="btn-primair">Lid worden</a>
+      <a href="#ploegen" class="btn-secundair">Onze ploegen</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-getal">14+</div>
+      <div class="stat-label">Ploegen</div>
+    </div>
+    <div class="stat">
+      <div class="stat-getal">200+</div>
+      <div class="stat-label">Leden</div>
+    </div>
+    <div class="stat">
+      <div class="stat-getal">Jeugd</div>
+      <div class="stat-label">& Senioren</div>
+    </div>
+  </div>
+</section>
+<div class="geel-balk"></div>
+
+<!-- OVER DE CLUB -->
+<section style="padding: 96px 48px; max-width: 100%;">
+  <div id="over" style="max-width:1200px; margin: 0 auto; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;">
+    <div class="over-afbeelding">
+      <div class="veld-icoon">
+        <svg viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="190" height="120" rx="2" stroke="rgba(245,200,0,0.5)" stroke-width="2"/>
+          <circle cx="100" cy="65" r="20" stroke="rgba(245,200,0,0.5)" stroke-width="1.5"/>
+          <line x1="100" y1="5" x2="100" y2="125" stroke="rgba(245,200,0,0.5)" stroke-width="1.5"/>
+          <rect x="5" y="42" width="20" height="46" stroke="rgba(245,200,0,0.5)" stroke-width="1.5"/>
+          <rect x="175" y="42" width="20" height="46" stroke="rgba(245,200,0,0.5)" stroke-width="1.5"/>
+          <rect x="5" y="52" width="8" height="26" stroke="rgba(245,200,0,0.5)" stroke-width="1.5"/>
+          <rect x="187" y="52" width="8" height="26" stroke="rgba(245,200,0,0.5)" stroke-width="1.5"/>
+          <circle cx="100" cy="65" r="2" fill="rgba(245,200,0,0.6)"/>
+        </svg>
+      </div>
+      <div class="over-badge">Groen & Geel · Brielen</div>
+    </div>
+    <div>
+      <div class="sectie-label">Over de club</div>
+      <h2 class="sectie-titel">Een Club<br>met Karakter</h2>
+      <p class="sectie-tekst">KSK Brielen is een voetbalclub geworteld in de gemeenschap van Brielen. Met ploegen voor elke leeftijd, van de jongste jeugd tot ervaren senioren, bieden we iedereen de kans om te voetballen in een warme en familiale sfeer.</p>
+      <div class="waarden">
+        <div class="waarde-item">
+          <strong>Gemeenschap</strong>
+          <span>Iedereen is welkom bij KSK Brielen</span>
+        </div>
+        <div class="waarde-item">
+          <strong>Jeugd</strong>
+          <span>Sterke focus op jeugdopleiding</span>
+        </div>
+        <div class="waarde-item">
+          <strong>Passie</strong>
+          <span>Voetbal met hart en ziel</span>
+        </div>
+        <div class="waarde-item">
+          <strong>Respect</strong>
+          <span>Fair play op en naast het veld</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLOEGEN -->
+<section id="ploegen">
+  <div class="ploegen-header">
+    <div class="sectie-label">Onze teams</div>
+    <h2 class="sectie-titel">De Ploegen</h2>
+  </div>
+  <div class="ploegen-grid">
+    <div class="ploeg-kaart">
+      <div class="ploeg-categorie">Senioren</div>
+      <div class="ploeg-naam">1e Ploeg</div>
+      <div class="ploeg-info">Zaterdag · Competitie</div>
+    </div>
+    <div class="ploeg-kaart">
+      <div class="ploeg-categorie">Senioren</div>
+      <div class="ploeg-naam">Reserves</div>
+      <div class="ploeg-info">Zaterdag · Competitie</div>
+    </div>
+    <div class="ploeg-kaart">
+      <div class="ploeg-categorie">Veteranen</div>
+      <div class="ploeg-naam">Vets</div>
+      <div class="ploeg-info">Zondag · Recreatief</div>
+    </div>
+    <div class="ploeg-kaart">
+      <div class="ploeg-categorie">Jeugd</div>
+      <div class="ploeg-naam">U17</div>
+      <div class="ploeg-info">Provinciale reeks</div>
+    </div>
+    <div class="ploeg-kaart">
+      <div class="ploeg-categorie">Jeugd</div>
+      <div class="ploeg-naam">U15</div>
+      <div class="ploeg-info">Provinciale reeks</div>
+    </div>
+    <div class="ploeg-kaart">
+      <div class="ploeg-categorie">Jeugd</div>
+      <div class="ploeg-naam">U13</div>
+      <div class="ploeg-info">Regio Ieper</div>
+    </div>
+    <div class="ploeg-kaart">
+      <div class="ploeg-categorie">Jeugd</div>
+      <div class="ploeg-naam">U11</div>
+      <div class="ploeg-info">Regio Ieper</div>
+    </div>
+    <div class="ploeg-kaart">
+      <div class="ploeg-categorie">Miniemen</div>
+      <div class="ploeg-naam">U8 – U9</div>
+      <div class="ploeg-info">Recreatief · Spelend leren</div>
+    </div>
+  </div>
+</section>
+
+<!-- KALENDER -->
+<div style="background: var(--wit);">
+  <div id="kalender">
+    <div class="sectie-label">Komende wedstrijden</div>
+    <h2 class="sectie-titel">Kalender</h2>
+    <div class="wedstrijden">
+      <div class="wedstrijd">
+        <div class="wedstrijd-datum">
+          <div class="wed-dag">15</div>
+          <div class="wed-maand">Mrt</div>
+        </div>
+        <div class="wedstrijd-info">
+          <strong>KSK Brielen — FC Elverdinge</strong>
+          <span>1e Ploeg · Sportterrein Meiboomstraat · 15:00</span>
+        </div>
+        <span class="wed-badge thuis">Thuis</span>
+      </div>
+      <div class="wedstrijd">
+        <div class="wedstrijd-datum">
+          <div class="wed-dag">22</div>
+          <div class="wed-maand">Mrt</div>
+        </div>
+        <div class="wedstrijd-info">
+          <strong>SV Langemark — KSK Brielen</strong>
+          <span>1e Ploeg · Langemark · 15:00</span>
+        </div>
+        <span class="wed-badge uit">Uit</span>
+      </div>
+      <div class="wedstrijd">
+        <div class="wedstrijd-datum">
+          <div class="wed-dag">29</div>
+          <div class="wed-maand">Mrt</div>
+        </div>
+        <div class="wedstrijd-info">
+          <strong>KSK Brielen U15 — RC Ieper</strong>
+          <span>U15 · Sportterrein Meiboomstraat · 10:00</span>
+        </div>
+        <span class="wed-badge thuis">Thuis</span>
+      </div>
+      <div class="wedstrijd">
+        <div class="wedstrijd-datum">
+          <div class="wed-dag">5</div>
+          <div class="wed-maand">Apr</div>
+        </div>
+        <div class="wedstrijd-info">
+          <strong>KSK Brielen — SK Vlamertinge</strong>
+          <span>1e Ploeg · Sportterrein Meiboomstraat · 15:00</span>
+        </div>
+        <span class="wed-badge thuis">Thuis</span>
+      </div>
+      <div class="wedstrijd">
+        <div class="wedstrijd-datum">
+          <div class="wed-dag">12</div>
+          <div class="wed-maand">Apr</div>
+        </div>
+        <div class="wedstrijd-info">
+          <strong>FC Zillebeke — KSK Brielen</strong>
+          <span>1e Ploeg · Zillebeke · 15:00</span>
+        </div>
+        <span class="wed-badge uit">Uit</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NIEUWS -->
+<section id="nieuws">
+  <div class="nieuws-header">
+    <div class="sectie-label">Laatste nieuws</div>
+    <h2 class="sectie-titel" style="color:var(--wit);">Nieuws</h2>
+  </div>
+  <div class="nieuws-grid">
+    <div class="nieuws-kaart groot">
+      <div class="nieuws-datum">28 Feb 2025</div>
+      <div class="nieuws-kop">Inschrijvingen Seizoen 2025–2026 Zijn Geopend</div>
+      <div class="nieuws-beschrijving">Wil jij volgend seizoen in het groen-geel van KSK Brielen spelen? De inschrijvingen voor het nieuwe seizoen zijn officieel geopend. Voor jeugd én senioren, voor beginners én gevorderden. Vul het formulier in en kom erbij!</div>
+      <a href="#leden" class="nieuws-lees-meer">Inschrijven →</a>
+    </div>
+    <div class="nieuws-kaart">
+      <div class="nieuws-datum">15 Feb 2025</div>
+      <div class="nieuws-kop">U15 Wint Bekerwedstrijd met 3–1</div>
+      <div class="nieuws-beschrijving">Een knappe overwinning voor onze U15 jongens in de bekercompetitie.</div>
+      <a href="#" class="nieuws-lees-meer">Lees meer →</a>
+    </div>
+    <div class="nieuws-kaart">
+      <div class="nieuws-datum">2 Feb 2025</div>
+      <div class="nieuws-kop">Nieuwe Trainer voor de 1e Ploeg</div>
+      <div class="nieuws-beschrijving">KSK Brielen verwelkomt een nieuwe hoofdtrainer voor de eerste ploeg.</div>
+      <a href="#" class="nieuws-lees-meer">Lees meer →</a>
+    </div>
+    <div class="nieuws-kaart">
+      <div class="nieuws-datum">20 Jan 2025</div>
+      <div class="nieuws-kop">Sponsoravond: Bedankt Aan Al Onze Partners</div>
+      <div class="nieuws-beschrijving">Een geslaagde avond met onze trouwe sponsors en partners.</div>
+      <a href="#" class="nieuws-lees-meer">Lees meer →</a>
+    </div>
+  </div>
+</section>
+<div class="geel-balk"></div>
+
+<!-- LEDEN -->
+<section id="leden">
+  <div class="leden-wrapper">
+    <div>
+      <div class="sectie-label">Lid worden</div>
+      <h2 class="sectie-titel">Sluit Je Aan<br>bij KSK Brielen</h2>
+      <p class="sectie-tekst">Van U6 tot veteraan, iedereen is welkom bij KSK Brielen. Word lid en speel mee in de kleuren groen en geel!</p>
+      <div class="lidgeld-kaarten">
+        <div class="lidgeld-kaart">
+          <strong>Jeugd (t/m U17)</strong>
+          <span>€ 80 / jaar</span>
+        </div>
+        <div class="lidgeld-kaart">
+          <strong>Senioren (18+)</strong>
+          <span>€ 120 / jaar</span>
+        </div>
+        <div class="lidgeld-kaart">
+          <strong>Veteranen</strong>
+          <span>€ 100 / jaar</span>
+        </div>
+        <div class="lidgeld-kaart">
+          <strong>Recreatief / Steunlid</strong>
+          <span>€ 40 / jaar</span>
+        </div>
+      </div>
+    </div>
+    <div class="inschrijf-blok">
+      <h3>Inschrijfformulier</h3>
+      <div class="form-rij">
+        <label>Naam</label>
+        <input type="text" placeholder="Voornaam en achternaam" />
+      </div>
+      <div class="form-rij">
+        <label>Geboortedatum</label>
+        <input type="date" />
+      </div>
+      <div class="form-rij">
+        <label>E-mail</label>
+        <input type="email" placeholder="jouw@email.be" />
+      </div>
+      <div class="form-rij">
+        <label>Telefoon</label>
+        <input type="tel" placeholder="+32 ..." />
+      </div>
+      <div class="form-rij">
+        <label>Categorie</label>
+        <select>
+          <option>Jeugd (t/m U17)</option>
+          <option>Senior (18+)</option>
+          <option>Veteraan</option>
+          <option>Steunlid</option>
+        </select>
+      </div>
+      <button class="btn-formulier">Verstuur Inschrijving</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div>
+      <div class="sectie-label">Bereik ons</div>
+      <h2 class="sectie-titel" style="color:var(--wit);">Contact</h2>
+      <p class="sectie-tekst">Heb je vragen? Kom gerust langs op het terrein of neem contact op via onderstaande gegevens.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icoon">📍</div>
+          <div class="contact-detail">
+            <strong>Adres</strong>
+            <span>K. Brielen Sport<br>Meiboomstraat 19<br>8900 Brielen, België</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icoon">✉️</div>
+          <div class="contact-detail">
+            <strong>E-mail</strong>
+            <span>info@kskbrielen.be</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icoon">📞</div>
+          <div class="contact-detail">
+            <strong>Telefoon</strong>
+            <span>+32 (0)57 ...</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icoon">🕐</div>
+          <div class="contact-detail">
+            <strong>Secretariaat</strong>
+            <span>Di & Do: 19:00 – 21:00<br>Za: op matchdag</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="kaart-blok">
+        <div class="kaart-placeholder">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 4C16.268 4 10 10.268 10 18c0 11 14 26 14 26s14-15 14-26c0-7.732-6.268-14-14-14z" stroke="currentColor" stroke-width="2"/>
+            <circle cx="24" cy="18" r="4" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <p>Meiboomstraat 19, Brielen</p>
+        </div>
+        <div class="kaart-adres">📍 Meiboomstraat 19 · 8900 Brielen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KSK <span>Brielen</span></div>
+  <div class="footer-copy">© 2025 K. Brielen Sport · Alle rechten voorbehouden</div>
+  <div class="footer-links">
+    <a href="#over">Over ons</a>
+    <a href="#ploegen">Ploegen</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
